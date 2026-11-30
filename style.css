@@ -78,6 +78,7 @@ a { color: var(--accent); }
 .story h2 { font: 700 1.5rem/1.2 var(--serif); margin: 0; text-wrap: balance; }
 .story h2 a { color: inherit; text-decoration: none; }
 .story h2 a:hover { text-decoration: underline; }
+.story .datestamp { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .story .meta { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
 .story .meta a { color: inherit; }
 .variants { margin: 8px 0 0; padding: 0; list-style: none; font: italic 0.95rem var(--serif); color: var(--muted); }

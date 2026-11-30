@@ -102,6 +102,10 @@ function buildStories(s) {
     story.variants = ranked.slice(1).filter((t) => t.count >= 2).map((t) => t.title);
     const known = [story.headline, ...story.variants].filter(Boolean);
     story.counts = { rewrite: 0, headline: 0, linkonly: 0 };
+    story.firstShared = story.items
+      .map((i) => i.post.record.createdAt || i.post.indexedAt)
+      .filter((d) => d && Number.isFinite(new Date(d).getTime()))
+      .sort((a, b) => new Date(a) - new Date(b))[0] || null;
     for (const item of story.items) {
       item.kind = classify(item.post.record.text, item.cardTitle ? [...known, item.cardTitle] : known);
       story.counts[item.kind]++;
@@ -154,6 +158,12 @@ function renderStory(story, s) {
   const section = el('section', { class: 'story' });
   section.append(...[
     el('h2', {}, el('a', { href: story.uri, target: '_blank', rel: 'noopener' }, story.headline || story.uri)),
+    story.firstShared ? el('p', { class: 'datestamp' },
+      'First shared on Bluesky ',
+      el('time', { datetime: story.firstShared, title: story.firstShared },
+        new Date(story.firstShared).toLocaleString(undefined, {
+          year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+        }))) : null,
     story.variants.length ? el('ul', { class: 'variants' }, ...story.variants.map((v) => el('li', {}, v))) : null,
     el('p', { class: 'meta' },
       story.headline
