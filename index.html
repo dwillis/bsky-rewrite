@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bluesky Rewrite</title>
+  <meta name="description" content="See how people on Bluesky describe news stories when they don't use the headline.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1><a href="./">Bluesky Rewrite</a></h1>
+    <p class="tagline">How people on Bluesky describe a story when they don’t use its headline.</p>
+  </header>
+
+  <main>
+    <form id="search" class="search" autocomplete="off">
+      <label class="visually-hidden" for="q">Story URL or news site</label>
+      <input id="q" name="q" type="text" inputmode="url" spellcheck="false"
+             placeholder="Paste a story URL, or a site like nytimes.com">
+      <fieldset class="sort">
+        <legend class="visually-hidden">Sort</legend>
+        <label><input type="radio" name="sort" value="top" checked><span>Popular</span></label>
+        <label><input type="radio" name="sort" value="latest"><span>Recent</span></label>
+      </fieldset>
+      <button type="submit">Search</button>
+    </form>
+
+    <p class="presets">
+      Try a site:
+      <a href="?q=nytimes.com">nytimes.com</a>
+      <a href="?q=washingtonpost.com">washingtonpost.com</a>
+      <a href="?q=propublica.org">propublica.org</a>
+      <a href="?q=theguardian.com">theguardian.com</a>
+      <a href="?q=apnews.com">apnews.com</a>
+    </p>
+
+    <div class="toolbar" id="toolbar" hidden>
+      <p id="status" role="status" aria-live="polite"></p>
+      <label class="toggle"><input type="checkbox" id="showAll"> Also show posts that repeat the headline</label>
+    </div>
+
+    <div id="results"></div>
+
+    <section class="about">
+      <h2>What is this?</h2>
+      <p>Bluesky Rewrite searches Bluesky for posts that link to a news story but
+      don’t repeat its headline, so you can see how readers describe the story in
+      their own words. Paste a story URL to see posts about it, or enter a
+      site to browse what’s being shared from it right now. Headlines come from
+      the link cards attached to posts, so when a publication changes a headline
+      you’ll see each version.</p>
+      <p>Everything runs in your browser against Bluesky’s public search API.
+      A descendant of <a href="https://github.com/dwillis/tweet_rewrite">Tweet Rewrite</a>.</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
